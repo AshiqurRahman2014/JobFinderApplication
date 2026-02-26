@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewData["Title"] - Largest online job finder page.</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="~/backend/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="~/backend/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="~/backend/css/style.css">
+    <link rel="stylesheet" href="~/backend/css/custom-style.css">
+    <link rel="stylesheet" href="~/lib/toastify-js/toastify.min.css">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="~/backend/images/favicon.ico" />
+</head>
+<body>
+    <div>
+        @RenderBody()
+    </div>
+
+    <script>
+          const infoMessage = "@TempData["InfoMessage"]";
+          const successMessage = "@TempData["SuccessMessage"]";
+          const errorMessage = "@TempData["ErrorMessage"]";
+          const warningMessage = "@TempData["WarningMessage"]";
+   </script>
+    <!-- plugins:js -->
+    <script src="~/backend/vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="~/backend/vendors/chart.js/Chart.min.js"></script>
+    <script src="~/backend/js/jquery.cookie.js" type="text/javascript"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="~/backend/js/off-canvas.js"></script>
+    <script src="~/backend/js/hoverable-collapse.js"></script>
+    <script src="~/backend/js/misc.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="~/backend/js/dashboard.js"></script>
+    <script src="~/backend/js/todolist.js"></script>
+    <script src="~/lib/toastify-js/toastify.min.js"></script>
+    <!-- End custom js for this page -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+ 
+    @await  RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

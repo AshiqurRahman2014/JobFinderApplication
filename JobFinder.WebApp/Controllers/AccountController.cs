@@ -1,0 +1,55 @@
+﻿using JobFinder.Business.Administration.Interfaces;
+using JobFinder.Common.Constants;
+using JobFinder.Common.Services.Interfaces;
+using JobFinder.Entities.Admininstation.DTOs.Request;
+using JobFinder.WebApp.Utilities;
+using Microsoft.AspNetCore.Mvc;
+
+namespace JobFinder.WebApp.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly ILogger<AccountController> _logger;
+        private readonly IAuthService _authService;
+        private readonly IEmailService _emailService;
+        public AccountController(ILogger<AccountController> logger, IAuthService authService, IEmailService emailService)
+        {
+            _logger = logger;
+            _authService = authService;
+            _emailService = emailService;
+        }
+
+        public IActionResult Login()
+        {
+            return View();
+        }
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterViewModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+            try
+            {
+                var result = await _authService.RegisterUserAsync(model);
+                if(result is not null)
+                {
+                    await _emailService.SendEmailAsync(model.Email, "Welcome to JobFinder", "Thank you for registering with JobFinder! We're excited to have you on board. If you have any questions or need assistance, feel free to reach out to our support team. Happy job hunting!");
+                }
+                DisplayMessageHelper.GetOrSetSuccessMessage(this, AppMessage.RegistrationSuccess, true);
+                return RedirectToAction("Login", "Account");
+            }
+            catch (Exception ex)
+            {
+                DisplayMessageHelper.GetOrSetErrorMessage(this, ex.Message, true);
+                _logger.LogError(ex, $"Error during registration {ex.Message}");
+                throw;
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="JobFinder.Business/JobFinder.Business.csproj" Id="25cb5623-9068-43f9-8e00-c67af926e935" />
+  <Project Path="JobFinder.Common/JobFinder.Common.csproj" Id="f835d50a-0c87-44f0-9c6c-79958eee6b3a" />
+  <Project Path="JobFinder.Data/JobFinder.Data.csproj" Id="1c464047-4846-4075-bf93-a9fe2b650e6d" />
+  <Project Path="JobFinder.Entities/JobFinder.Entities.csproj" Id="2da44375-71ca-4b4f-bca0-ec2eb14ab2ac" />
+  <Project Path="JobFinder.WebApp/JobFinder.WebApp.csproj" />
+</Solution>
